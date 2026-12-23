@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Flow</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="login">
+  <h1>Study Flow</h1>
+  <p>Study more. Stress less. Stay consistent.</p>
+  <input id="name" placeholder="Your name" aria-label="Your name">
+  <input id="code" type="password" placeholder="Class code" aria-label="Class code">
+  <label><input type="checkbox" id="adult"> I am 18 or older</label>
+  <button class="go" id="enter">Log in</button>
+  <p id="err" role="alert"></p>
+</section>
+<div id="app" hidden>
+<nav><h1>Study Flow</h1><a href="#dashboard">Dashboard</a><a href="#ai-tutor">AI Tutor</a><a href="#my-subjects">My Subjects</a><a href="#study-planner">Study Planner</a><a href="#focus-room">Focus Room</a><a href="#tasks">Tasks</a><a href="#notes">Notes</a><a href="#exams">Exams</a><a href="#analytics">Analytics</a><a href="#settings">Settings</a><button id="out">Log out</button></nav>
+<main>
+<div id="view"></div>
+<section id="tutor" hidden><h2>AI Tutor</h2><button id="new">New chat</button>
+  <label class="pdf">Study from a PDF (up to 3 MB) <input type="file" id="file" accept="application/pdf"></label>
+  <div id="log" aria-live="polite"></div>
+  <div class="composer">
+  <textarea id="q" rows="3" placeholder="Ask a study question or type a topic" aria-label="Question"></textarea>
+  <div class="row">
+    <button class="go" data-mode="chat">Ask tutor</button>
+    <button data-mode="image">Make diagram</button>
+    <button data-mode="video">Make video lesson</button>
+    <button id="stop">Stop voice</button>
+  </div>
+  </div>
+
+</section>
+</main>
+</div>
+<script src="tutor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
